@@ -2,8 +2,8 @@
 
 ## Content review
 
-- Identity, contact details, education, academic results, experience, and core skills were checked against `Mohith_Dharshan_Resume.pdf`.
-- The GitHub profile and all 31 public repository records were reviewed on 9 October 2026.
+- Identity, contact details, education, academic results, experience, and core skills were checked against `Mohith_Dharshan_Resume.pdf`; current role and recent activity were checked against Mohith's LinkedIn profile on 14 December 2026.
+- The GitHub profile and 35 public project repositories were reviewed on 14 December 2026; the profile README and empty repositories are excluded from the project atlas.
 - Featured project explanations were prepared from repository READMEs, manifests, directory structures, and core service boundaries.
 - Portfolio authorship is consistently presented as Mohith Dharshan J.
 - Experimental or prototype behavior is described as such; the copy does not claim that unintegrated models or external services are production features.
@@ -28,7 +28,7 @@ The academic chapter takes high-level cues from the supplied Mrithula Vijay refe
 
 ## Verification
 
-- Automated integrity check: 7 featured case studies, 30 unique project repository records, and all required assets. The GitHub profile README is intentionally kept separate.
+- Automated integrity check: 11 featured case studies, 35 unique public project repository records, and all required assets. The GitHub profile README and private repositories are intentionally kept separate.
 - JavaScript syntax checked with Node.js.
 - Desktop viewport reviewed at 1265 × 708.
 - Mobile viewport reviewed at 390 × 844.

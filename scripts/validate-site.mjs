@@ -103,8 +103,41 @@ vm.createContext(context);
 vm.runInContext(readFileSync(resolve(root, "js/projects.js"), "utf8"), context);
 const { featured, repositories } = context.window.PORTFOLIO_DATA;
 
-if (featured.length !== 7) throw new Error(`Expected 7 featured projects, found ${featured.length}`);
-if (repositories.length !== 30) throw new Error(`Expected 30 project repository records, found ${repositories.length}`);
+if (featured.length !== 11) throw new Error(`Expected 11 featured projects, found ${featured.length}`);
+if (repositories.length !== 35) throw new Error(`Expected 35 project repository records, found ${repositories.length}`);
+
+for (const name of ["LEAKX-Mobile-app", "Medipath", "unihealth", "ARTERIMS", "AI-Layer"]) {
+  if (!repositories.some((repo) => repo.name === name)) {
+    throw new Error(`Missing recent public repository: ${name}`);
+  }
+}
+
+for (const id of ["medipath", "arterims", "layer", "superr-selector"]) {
+  if (!featured.some((project) => project.id === id)) {
+    throw new Error(`Missing recent featured project: ${id}`);
+  }
+}
+
+const superrSelector = featured.find((project) => project.id === "superr-selector");
+if (superrSelector.live !== "https://rr-auction-analyzer.vercel.app/" || !superrSelector.sourceLabel) {
+  throw new Error("SupeRR Selector must link its public demo and LinkedIn project post");
+}
+if (superrSelector.sourceLabel !== "View LinkedIn project post") {
+  throw new Error("SupeRR Selector must identify its project source as a LinkedIn post");
+}
+
+for (const activityId of ["7536790007546757121", "7514647270911447041", "7527659930317705216"]) {
+  if (!html.includes(`urn:li:activity:${activityId}`)) {
+    throw new Error(`Missing recent LinkedIn activity: ${activityId}`);
+  }
+}
+
+for (const role of ["LeetCode Ambassador", "Web &amp; App Developer Intern"]) {
+  if (!html.includes(role)) throw new Error(`Missing current LinkedIn role: ${role}`);
+}
+if (!html.includes("<dt>11</dt><dd>Featured systems</dd>")) {
+  throw new Error("Portfolio featured-system count is out of sync");
+}
 
 if (repositories.some((repo) => repo.name === "Mohith2912")) {
   throw new Error("GitHub profile README must remain separate from the project repository atlas");
@@ -114,7 +147,8 @@ const expectedLiveProjects = new Map([
   ["college-ext", "https://beyond-syllabus-learn.vercel.app"],
   ["voe", "https://voe-web-gilt.vercel.app"],
   ["urban-furniture", "https://urban-furniture-web.vercel.app"],
-  ["peoplepay360", "https://people-pay360-mu.vercel.app"]
+  ["peoplepay360", "https://people-pay360-mu.vercel.app"],
+  ["arterims", "https://mohith2912.github.io/ARTERIMS/"]
 ]);
 
 for (const [id, expectedUrl] of expectedLiveProjects) {

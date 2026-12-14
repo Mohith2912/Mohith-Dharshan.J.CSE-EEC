@@ -84,7 +84,7 @@
         </div>
       </div>
       <div class="dialog-actions">
-        <a class="button button-primary" href="${project.source}" target="_blank" rel="noreferrer">View source</a>
+        <a class="button button-primary" href="${project.source}" target="_blank" rel="noopener noreferrer">${project.sourceLabel || "View source"}</a>
         ${project.live ? `<a class="button button-secondary" href="${project.live}" target="_blank" rel="noopener noreferrer" data-live-project="${project.id}" aria-label="Open ${project.title} live project in a new tab">Open live project</a>` : ""}
       </div>`;
     dialog.showModal();
