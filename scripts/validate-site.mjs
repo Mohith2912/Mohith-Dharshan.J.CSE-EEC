@@ -10,6 +10,7 @@ const requiredFiles = [
   "js/app.js",
   "js/projects.js",
   "assets/mohith-dharshan.jpg",
+  "assets/mohith-dharshan-portrait.jpg",
   "assets/mohith-dharshan-footer.webp",
   "assets/Mohith_Dharshan_Resume.pdf",
   "assets/Mohith_Dharshan_Resume_Original.pdf",
@@ -40,7 +41,11 @@ for (const seoSignal of [
   '<meta name="msvalidate.01" content="BFDD076C3594E75D59FA93513F3E4862"',
   'type="application/ld+json"',
   '"alternateName": "Mohith Dharshan"',
-  '"@type": "ProfilePage"'
+  '"@type": "ProfilePage"',
+  '<title>Mohith Dharshan | Turning Data into AI &amp; ML Systems</title>',
+  'assets/mohith-dharshan-portrait.jpg',
+  '"primaryImageOfPage"',
+  '"dateModified": "2026-12-22"'
 ]) {
   if (!html.includes(seoSignal)) throw new Error(`Missing SEO signal: ${seoSignal}`);
 }
@@ -51,7 +56,7 @@ if (!robots.includes(`Sitemap: ${siteUrl}sitemap.xml`)) {
 }
 
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
-if (!sitemap.includes(`<loc>${siteUrl}</loc>`)) {
+if (!sitemap.includes(`<loc>${siteUrl}</loc>`) || !sitemap.includes("<lastmod>2026-12-22</lastmod>")) {
   throw new Error("sitemap.xml does not contain the canonical portfolio URL");
 }
 for (const id of ["main", "work", "academics", "highlights", "repositories", "about", "contact", "project-dialog"]) {
