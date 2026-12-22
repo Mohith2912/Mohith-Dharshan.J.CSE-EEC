@@ -1,6 +1,6 @@
 # Mohith Dharshan J - Portfolio
 
-A cinematic, content-first portfolio for Mohith Dharshan J, a Computer Science and Engineering student building full-stack, AI, computer-vision, healthcare, education, and business software.
+A cinematic, content-first portfolio for Mohith Dharshan J, a Computer Science and Engineering student turning data into AI & ML systems across computer vision, analytics, healthcare, education, and practical software.
 
 ## Highlights
 
