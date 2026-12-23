@@ -1,6 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="8" fill="#090709"/>
-  <path d="M8 8h48v48H8z" fill="none" stroke="#ef3d46" stroke-width="2"/>
-  <path d="M17 43V21h5l10 13 10-13h5v22h-6V31l-9 11-9-11v12z" fill="#f7f2f4"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#231922"/>
+      <stop offset="55%" stop-color="#110e15"/>
+      <stop offset="100%" stop-color="#09070c"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff5e67"/>
+      <stop offset="52%" stop-color="#ef3d46"/>
+      <stop offset="100%" stop-color="#f2b84b"/>
+    </linearGradient>
+    <linearGradient id="dGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6a72"/>
+      <stop offset="65%" stop-color="#ef3d46"/>
+      <stop offset="100%" stop-color="#d92638"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef3d46"/>
+      <stop offset="65%" stop-color="#f2b84b"/>
+      <stop offset="100%" stop-color="#f2b84b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#ef3d46" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ef3d46" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
 
+  <!-- Soft rounded squircle tile -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#aura)"/>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="url(#ring)" stroke-width="2" stroke-opacity="0.82"/>
+
+  <!-- Subtle precision grid / data node accents -->
+  <circle cx="11" cy="11" r="1.4" fill="#f7f2f4" fill-opacity="0.28"/>
+  <circle cx="53" cy="53" r="1.4" fill="#f2b84b" fill-opacity="0.45"/>
+  <path d="M10 49h4" stroke="#f7f2f4" stroke-opacity="0.16" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Crisp geometric M + D mathematically centered at x=32 -->
+  <g transform="translate(-1.5, 0.5)">
+    <path d="M12.5 41.5V20.5h5.2l5.8 9.2 5.8-9.2h5.2v21h-5.1V29.1l-5.9 9.1-5.9-9.1v12.4z" fill="#f7f2f4"/>
+    <path fill-rule="evenodd" d="M37.5 20.5h6.1c6.9 0 10.9 4.1 10.9 10.5s-4 10.5-10.9 10.5h-6.1V20.5zm5.2 4.6v11.8h1c3.5 0 5.5-2.1 5.5-5.9s-2-5.9-5.5-5.9h-1z" fill="url(#dGrad)"/>
+    <rect x="12.5" y="46.2" width="28" height="2.4" rx="1.2" fill="url(#bar)"/>
+  </g>
+  <circle cx="51.2" cy="14.2" r="2.6" fill="#f2b84b"/>
+  <circle cx="51.2" cy="14.2" r="4.8" fill="#f2b84b" fill-opacity="0.22"/>
+</svg>
