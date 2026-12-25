@@ -533,8 +533,8 @@ html[data-theme="light"] .theme-icon-moon { display: block; }
 .dialog-flow span { color: var(--accent-bright); font-family: var(--mono); font-size: .7rem; }
 .dialog-flow p { margin: 0; }
 .dialog-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
-.dialog-open { overflow: hidden; }
-.menu-open { overflow: hidden; }
+.dialog-open { overflow: clip; }
+.menu-open { overflow: clip; }
 
 html[data-theme="light"] body {
   background:
