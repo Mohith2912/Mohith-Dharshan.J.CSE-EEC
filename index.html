@@ -124,19 +124,19 @@
       })();
     </script>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="assets/brand-icon.svg" type="image/svg+xml" data-dynamic-favicon />
-    <link rel="icon" href="assets/brand-icon-96.png" type="image/png" sizes="96x96" />
-    <link rel="icon" href="assets/brand-icon-48.png" type="image/png" sizes="48x48" />
-    <link rel="icon" href="assets/brand-icon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="assets/brand-icon-180.png" sizes="180x180" />
+    <link rel="icon" href="assets/gyro-m-96.png" type="image/png" sizes="96x96" data-dynamic-favicon />
+    <link rel="icon" href="assets/gyro-m-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="assets/gyro-m-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="assets/gyro-m-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="assets/gyro-m-180.png" sizes="180x180" />
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="styles.css?v=16" />
     <script src="js/projects.js?v=7" defer></script>
     <script src="js/app.js?v=10" defer></script>
-    <script src="js/favicon.js?v=3" defer></script>
+    <script src="js/favicon.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -144,49 +144,9 @@
     <div class="ambient-grid" aria-hidden="true"></div>
 
     <header class="site-header" id="top">
-      <a class="brand" href="#top" aria-label="Mohith Dharshan home" title="Click to pulse · Double-click to switch aura">
+      <a class="brand" href="#top" aria-label="Mohith Dharshan home" title="Click to pulse · Double-click to cycle jewel mode">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 100 100" width="46" height="46" focusable="false">
-            <defs>
-              <radialGradient id="cth-bg" cx="50%" cy="38%" r="64%">
-                <stop offset="0%" stop-color="#43101D"/>
-                <stop offset="48%" stop-color="#14080D"/>
-                <stop offset="100%" stop-color="#050406"/>
-              </radialGradient>
-              <linearGradient id="cth-arc" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#FF2F45"/>
-                <stop offset="52%" stop-color="#FF6B5F"/>
-                <stop offset="100%" stop-color="#F2B84B"/>
-              </linearGradient>
-              <linearGradient id="cth-left" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="68%" stop-color="#EFE6EA"/>
-                <stop offset="100%" stop-color="#B9AAB1"/>
-              </linearGradient>
-              <linearGradient id="cth-right" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FF726B"/>
-                <stop offset="50%" stop-color="#EF3D46"/>
-                <stop offset="100%" stop-color="#9A1021"/>
-              </linearGradient>
-              <clipPath id="cth-orb">
-                <circle cx="50" cy="50" r="49"/>
-              </clipPath>
-            </defs>
-            <circle cx="50" cy="50" r="49" fill="url(#cth-bg)"/>
-            <g class="cth-orbit">
-              <circle cx="50" cy="50" r="40" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.22" stroke-dasharray="2.4 5.2"/>
-              <path class="cth-arc" d="M50 10 A40 40 0 1 1 15.5 70" fill="none" stroke="url(#cth-arc)" stroke-width="3.8" stroke-linecap="round"/>
-              <circle class="cth-spark" cx="15.5" cy="70" r="3.6" fill="#FF6B5F"/>
-              <circle cx="15.5" cy="70" r="1.5" fill="#FFFFFF"/>
-            </g>
-            <g class="cth-crest" clip-path="url(#cth-orb)">
-              <polygon points="21,69 28.5,29.5 38.2,29.5 50,51.5 43.8,62.2 33.8,43.5 30.2,69" fill="url(#cth-left)"/>
-              <polygon class="cth-right-blade" points="43.8,62.2 61.8,29.5 71.5,29.5 79,69 69.8,69 66.2,43.5 50,71.5" fill="url(#cth-right)"/>
-              <polygon class="cth-gem" points="50,18 55.8,26.2 50,34.4 44.2,26.2" fill="#F2B84B"/>
-              <polygon points="50,21.8 53,26.2 50,30.6 47,26.2" fill="#FFF8DB"/>
-            </g>
-          </svg>
-          <span class="orb-spotlight" aria-hidden="true"></span>
+          <img class="gyro-poster" src="assets/gyro-m-96.png" alt="" width="48" height="48" />
           <span class="orb-shockwave" aria-hidden="true"></span>
         </span>
         <span class="brand-copy">MOHITH<br />DHARSHAN</span>
