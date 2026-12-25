@@ -265,16 +265,17 @@ pdf.setFillColor(INK)
 pdf.setFont("Helvetica-Bold", 23)
 pdf.drawString(left_x, PAGE_H - 23 * mm, "MOHITH DHARSHAN J")
 pdf.setFillColor(ACCENT)
-pdf.setFont("Helvetica-Bold", 8.7)
-pdf.drawString(left_x, PAGE_H - 31 * mm, "SOFTWARE ENGINEERING / AI / FULL-STACK DEVELOPMENT")
+pdf.setFont("Helvetica-Bold", 7.6)
+pdf.drawString(left_x, PAGE_H - 31 * mm, "AI & ML ENTHUSIAST  /  FULL-STACK DEVELOPER  /  DATA-DRIVEN SYSTEMS")
 pdf.setStrokeColor(LINE)
 pdf.setLineWidth(0.7)
 pdf.line(right_x - 3 * mm, PAGE_H - 34 * mm, right_x - 3 * mm, PAGE_H - 14 * mm)
 
-contact_y = PAGE_H - 15 * mm
-contact_y = draw_paragraph("Chennai, Tamil Nadu, India", styles["ResumeContact"], right_x, contact_y, right_w, 0.45 * mm)
-contact_y = draw_paragraph("+91 78451 22655  |  jmohith2912@gmail.com", styles["ResumeContact"], right_x, contact_y, right_w, 0.45 * mm)
-contact_y = draw_paragraph('<link href="https://github.com/Mohith2912" color="#554C51">github.com/Mohith2912</link>', styles["ResumeContact"], right_x, contact_y, right_w, 0.45 * mm)
+contact_y = PAGE_H - 14 * mm
+contact_y = draw_paragraph("Chennai, Tamil Nadu, India", styles["ResumeContact"], right_x, contact_y, right_w, 0.35 * mm)
+contact_y = draw_paragraph("+91 78451 22655  |  jmohith2912@gmail.com", styles["ResumeContact"], right_x, contact_y, right_w, 0.35 * mm)
+contact_y = draw_paragraph('<link href="https://mohith-dharshan-j-cse-eec.vercel.app/" color="#554C51">mohith-dharshan-j-cse-eec.vercel.app</link>', styles["ResumeContact"], right_x, contact_y, right_w, 0.35 * mm)
+contact_y = draw_paragraph('<link href="https://github.com/Mohith2912" color="#554C51">github.com/Mohith2912</link>', styles["ResumeContact"], right_x, contact_y, right_w, 0.35 * mm)
 draw_paragraph('<link href="https://www.linkedin.com/in/mohith-dharshan-994357381/" color="#554C51">linkedin.com/in/mohith-dharshan-994357381</link>', styles["ResumeContact"], right_x, contact_y, right_w)
 
 pdf.setStrokeColor(LINE)
@@ -284,34 +285,39 @@ pdf.line(right_x - 3 * mm, 20 * mm, right_x - 3 * mm, content_top + 3 * mm)
 y_left = content_top
 y_left = draw_section("Profile", left_x, y_left, left_w)
 y_left = draw_paragraph(
-    "B.E. Computer Science and Engineering student building production-minded full-stack products, AI workflows, and computer-vision systems. Hackathon experience across healthcare and logistics, with a focus on clear architecture, dependable workflows, and practical delivery.",
+    "B.E. Computer Science and Engineering student, AI &amp; ML enthusiast, and full-stack developer turning raw data into intelligent, usable systems. Experienced in ML workflows, computer vision, statistical analytics, and end-to-end web products—backed by national hackathon finals and campus leadership.",
     styles["Body"], left_x, y_left, left_w,
 )
 y_left = draw_section("Experience", left_x, y_left, left_w)
 y_left = draw_experience(
-    "Backend Developer & AI Trainer", "Codeathon Hackathon", "Feb 2026",
+    "Web &amp; App Developer Intern", "LEAKX · Smart LPG Safety Ecosystem", "Dec 2026 - Present",
+    [
+        "Contributing across website and mobile-app development, UI/UX, APIs, and database workflows.",
+        "Supporting testing, reliability checks, and technical documentation for connected safety software.",
+    ], left_x, y_left, left_w,
+)
+y_left = draw_experience(
+    "Backend Developer &amp; AI Trainer", "Codeathon Hackathon", "Feb 2026",
     [
         "Built Node.js REST APIs and workflow services for structured data exchange.",
-        "Integrated Firebase Realtime Database for synchronized application state.",
-        "Contributed to a Random Forest classification workflow, testing, and debugging.",
+        "Integrated Firebase Realtime Database and contributed to a Random Forest classification pipeline.",
     ], left_x, y_left, left_w,
 )
 y_left = draw_experience(
     "Frontend Developer", "UniHealth - CMR Hackfest 3.0", "Jan 2026",
     [
-        "Built responsive React interfaces for hospital and pharmacy workflows.",
-        "Integrated authentication and real-time Firebase data with backend coordination.",
-        "Improved usability, tested critical flows, and supported the product demonstration.",
+        "Built responsive React interfaces for hospital and pharmacy workflows with real-time Firebase sync.",
+        "Tested critical flows and defended system architecture before a nine-member judging panel.",
     ], left_x, y_left, left_w,
 )
 y_left = draw_section("Selected Projects", left_x, y_left, left_w)
 project_rows = [
+    ("SupeRR Selector S2", "Python  |  Statistical Modelling  |  Data Analytics", "Pressure-aware cricket analytics dashboard applying CAPR normalization, Bayesian shrinkage, and bootstrap uncertainty across 189,553 IPL/T20I deliveries."),
+    ("EXtendQuality", "OpenCV  |  YOLOv11  |  VLM  |  Next.js", "Confidence-aware industrial inspection concept combining deterministic defect detection, selective VLM review, recommendations, history, and quality KPIs."),
     ("Beyond Syllabus", "Next.js  |  TypeScript  |  Prisma  |  MySQL", "Interactive engineering learning platform with structured notes, visual modules, practice modes, podcasts, authentication, and AI-assisted study tools."),
     ("Urban Furniture OS", "Next.js  |  Flask  |  PostgreSQL  |  GST", "Furniture business operating system connecting inventory, purchasing, sales, GST invoices, payments, double-entry accounting, and reports."),
-    ("PeoplePay360", "Next.js  |  Prisma  |  MySQL  |  RBAC", "Role-aware HR and payroll platform that turns contracts, schedules, attendance, leave, and salary rules into auditable payslips."),
-    ("EXtendQuality", "OpenCV  |  YOLOv11  |  VLM  |  Next.js", "Confidence-aware industrial inspection concept combining deterministic defect detection, selective VLM review, recommendations, history, and quality KPIs."),
+    ("PeoplePay360", "Next.js  |  Prisma  |  MySQL  |  RBAC", "Role-aware HR and payroll platform converting contracts, schedules, attendance, leave, and salary rules into auditable payslips."),
     ("UniHealth", "React  |  Node.js  |  MySQL  |  Security", "Hospital operations workspace for doctors, beds, wards, patient queues, analytics, recovery, and server-generated audit history."),
-    ("FairDispatch", "Express  |  JavaScript  |  Firebase  |  Random Forest", "Delivery-dispatch prototype exploring workload-aware assignment, live fleet visibility, stop progress, ETA estimates, disputes, and support workflows."),
 ]
 for row in project_rows:
     y_left = draw_project(*row, left_x, y_left, left_w)
@@ -325,25 +331,30 @@ y_right = draw_paragraph("2025 - 2029", styles["Meta"], right_x, y_right, right_
 y_right = draw_paragraph("Semester 1: 8.53 / 10<br/>Semester 2: 9.16 / 10<br/><b>First-year average: 8.85 / 10</b>", styles["BodyTight"], right_x, y_right, right_w)
 y_right = draw_section("Technical Skills", right_x, y_right, right_w)
 skill_rows = [
-    ("Languages", "Java, JavaScript, TypeScript, Python, C++"),
-    ("Frontend", "React, Next.js, HTML, CSS, responsive UI"),
-    ("Backend", "Node.js, Express, Flask, REST APIs, Prisma"),
-    ("Data", "MySQL, PostgreSQL, Firebase, SQLite"),
-    ("AI / Computer Vision", "OpenCV, YOLOv11, VLM workflows, classification"),
-    ("Tools", "Git, GitHub, testing, debugging, Figma"),
+    ("AI / ML &amp; Vision", "OpenCV, YOLOv11, VLM workflows, Random Forest, classification"),
+    ("Data &amp; Analytics", "MySQL, PostgreSQL, Firebase, SQLite, statistical modelling"),
+    ("Languages", "Python, Java, JavaScript, TypeScript, C++"),
+    ("Full-Stack", "React, Next.js, Node.js, Express, Flask, Prisma, REST APIs"),
+    ("Tools &amp; Practice", "Git, GitHub, testing, debugging, Figma"),
 ]
 for row in skill_rows:
     y_right = draw_skill(*row, right_x, y_right, right_w)
+y_right = draw_section("Leadership &amp; Honors", right_x, y_right, right_w)
+y_right = draw_bullets([
+    "Odoo Hackathon 2026 Grand Finalist (82 / 857 teams; 20,000+ applicants)",
+    "LeetCode Ambassador, Easwari Engineering College (Nov 2026 - Present)",
+    "3rd Place, Pitchathon 2026 · Top 45, SSN Vision to Venture",
+    "ACE Execution Team · BureauNEXUS 3.0 Student Emcee",
+], right_x, y_right, right_w)
 y_right = draw_section("Core Strengths", right_x, y_right, right_w)
 y_right = draw_bullets([
-    "System and API design",
-    "Rapid product prototyping",
-    "Problem solving and OOP",
-    "Cross-functional teamwork",
-    "Technical demonstrations",
+    "Data-to-decision modelling",
+    "Full-stack system &amp; API design",
+    "Rapid hackathon prototyping",
+    "Problem solving &amp; technical demos",
 ], right_x, y_right, right_w)
 y_right = draw_section("Additional Work", right_x, y_right, right_w)
-y_right = draw_paragraph("VOE Web, student finance tools, drowsiness detection, QR scanning, and Java/C++ problem-solving repositories.", styles["BodyTight"], right_x, y_right, right_w)
+y_right = draw_paragraph("FairDispatch, Medipath, Artemis, Layer, VOE Web, drowsiness detection, and Java/C++ problem-solving repositories.", styles["BodyTight"], right_x, y_right, right_w)
 y_right = draw_section("Languages", right_x, y_right, right_w)
 y_right = draw_paragraph("English - Fluent<br/>Tamil - Fluent", styles["BodyTight"], right_x, y_right, right_w)
 
