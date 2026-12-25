@@ -8,6 +8,7 @@ const requiredFiles = [
   "index.html",
   "styles.css",
   "js/app.js",
+  "js/favicon.js",
   "js/projects.js",
   "assets/mohith-dharshan.jpg",
   "assets/mohith-dharshan-portrait.jpg",
@@ -20,6 +21,7 @@ const requiredFiles = [
   "assets/highlights/unihealth-dashboard.jpg",
   "assets/highlights/ace-execution-team.jpg",
   "assets/highlights/extendquality-dashboard.jpg",
+  "assets/favicon.ico",
   "assets/favicon.svg",
   "assets/favicon-32x32.png",
   "assets/favicon-48x48.png",
@@ -61,7 +63,9 @@ for (const seoSignal of [
   '"primaryImageOfPage"',
   '"dateModified": "2026-12-25"',
   'assets/favicon-96x96.png',
-  'assets/apple-touch-icon.png'
+  'assets/apple-touch-icon.png',
+  'assets/favicon.ico?v=3',
+  'data-dynamic-favicon'
 ]) {
   if (!html.includes(seoSignal)) throw new Error(`Missing SEO signal: ${seoSignal}`);
 }
