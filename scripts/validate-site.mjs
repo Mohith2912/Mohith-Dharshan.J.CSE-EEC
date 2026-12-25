@@ -11,6 +11,7 @@ const requiredFiles = [
   "js/projects.js",
   "assets/mohith-dharshan.jpg",
   "assets/mohith-dharshan-portrait.jpg",
+  "assets/mohith-dharshan-j-real.jpg",
   "assets/mohith-dharshan-footer.webp",
   "assets/Mohith_Dharshan_Resume.pdf",
   "assets/Mohith_Dharshan_Resume_Original.pdf",
@@ -55,7 +56,7 @@ for (const seoSignal of [
   '"jobTitle": "AI & ML Enthusiast & Full-Stack Developer"',
   '"SRM Easwari Engineering College"',
   'class="data-quote"',
-  'assets/mohith-dharshan-portrait.jpg',
+  'assets/mohith-dharshan-j-real.jpg',
   '"primaryImageOfPage"',
   '"dateModified": "2026-12-25"',
   'assets/favicon-96x96.png',
@@ -70,8 +71,8 @@ if (!robots.includes(`Sitemap: ${siteUrl}sitemap.xml`)) {
 }
 
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
-if (!sitemap.includes(`<loc>${siteUrl}</loc>`) || !sitemap.includes("<lastmod>2026-12-25</lastmod>")) {
-  throw new Error("sitemap.xml does not contain the canonical portfolio URL");
+if (!sitemap.includes(`<loc>${siteUrl}</loc>`) || !sitemap.includes("<lastmod>2026-12-25</lastmod>") || !sitemap.includes("mohith-dharshan-j-real.jpg")) {
+  throw new Error("sitemap.xml does not contain the canonical portfolio URL or primary portrait image");
 }
 for (const id of ["main", "work", "academics", "highlights", "repositories", "about", "contact", "project-dialog"]) {
   if (!html.includes(`id="${id}"`)) throw new Error(`Missing required page landmark: ${id}`);

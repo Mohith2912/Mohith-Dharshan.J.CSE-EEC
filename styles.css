@@ -643,7 +643,7 @@ html[data-theme="light"] .project-dialog { box-shadow: 0 40px 120px rgba(55,31,4
   .hero-stats dd { font-size: .61rem; overflow-wrap: anywhere; }
   .hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; column-gap: .35rem; row-gap: .25rem; }
   .hero-eyebrow .eyebrow-sep { display: none; }
-  .hero-eyebrow .eyebrow-roles { flex-basis: 100%; }
+  .hero-eyebrow .eyebrow-roles { flex-basis: 100%; font-size: .64rem; letter-spacing: .055em; }
   .hero-visual { min-height: 0; gap: 1rem; overflow: visible; }
   .portrait-orbit { inset: 0 0 auto; width: min(82vw, 390px); aspect-ratio: 1; margin-inline: auto; }
   .identity-card { position: relative; right: auto; bottom: auto; width: 100%; max-width: 390px; }

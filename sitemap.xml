@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mohith-dharshan-j-cse-eec.vercel.app/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://mohith-dharshan-j-cse-eec.vercel.app/assets/mohith-dharshan-j-real.jpg</image:loc>
+      <image:title>Mohith Dharshan J — AI &amp; ML Enthusiast &amp; Full-Stack Developer</image:title>
+      <image:caption>Official portrait of Mohith Dharshan J, AI &amp; ML enthusiast and full-stack developer in Chennai.</image:caption>
+    </image:image>
   </url>
 </urlset>
