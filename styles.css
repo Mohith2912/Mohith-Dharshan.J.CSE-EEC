@@ -119,30 +119,65 @@ h3 { font-size: 1.35rem; }
 }
 .brand { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 48px; }
 .brand-mark {
+  --orb-aura: #FF3D4D;
+  --orb-b: #FF6B5F;
+  --orb-gem: #F2B84B;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --spot-x: 50%;
+  --spot-y: 38%;
+  position: relative;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 6px 22px rgba(239, 61, 70, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  transition: transform 280ms var(--ease), box-shadow 280ms var(--ease);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: visible;
+  transform: perspective(260px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--orb-aura) 34%, transparent), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition: transform 220ms var(--ease), box-shadow 280ms var(--ease);
 }
-.brand-mark svg { width: 100%; height: 100%; display: block; }
-.brand-mark .bm-d { transform-origin: 50% 50%; transition: transform 320ms var(--ease); }
-.brand-mark .bm-m { transform-origin: 47% 50%; transition: transform 320ms var(--ease); }
-.brand-mark .bm-sheen { transition: transform 560ms var(--ease); }
+.brand-mark svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+.brand-mark .cth-orbit {
+  transform-origin: 50px 50px;
+  animation: orbSpin 11s linear infinite;
+}
+.brand-mark .cth-arc { stroke: var(--orb-b); transition: stroke 260ms ease; }
+.brand-mark .cth-right-blade { transition: filter 260ms ease, transform 260ms var(--ease); transform-origin: 60px 50px; }
+.brand-mark .cth-spark { fill: var(--orb-b); filter: drop-shadow(0 0 4px var(--orb-aura)); }
+.brand-mark .cth-gem { fill: var(--orb-gem); transform-origin: 50px 26.2px; transition: transform 280ms var(--ease), fill 260ms ease; }
+.brand-mark .orb-spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--spot-x) var(--spot-y), rgba(255, 255, 255, 0.28), transparent 58%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.brand-mark .orb-shockwave {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--orb-b);
+  pointer-events: none;
+  opacity: 0;
+}
 .brand:hover .brand-mark,
 .brand:focus-visible .brand-mark {
-  transform: translateY(-1px) scale(1.04);
-  box-shadow: 0 10px 30px rgba(239, 61, 70, 0.36), 0 0 0 1px rgba(255, 107, 95, 0.4);
+  box-shadow: 0 0 36px color-mix(in srgb, var(--orb-aura) 68%, transparent), 0 0 0 1px color-mix(in srgb, var(--orb-b) 70%, white 20%);
 }
-.brand:hover .brand-mark .bm-d,
-.brand:focus-visible .brand-mark .bm-d { transform: scale(1.03); }
-.brand:hover .brand-mark .bm-m,
-.brand:focus-visible .brand-mark .bm-m { transform: translateY(-1.2px) scale(1.04); }
-.brand:hover .brand-mark .bm-sheen,
-.brand:focus-visible .brand-mark .bm-sheen { transform: translateX(158px); }
+.brand:hover .brand-mark .cth-orbit { animation-duration: 2.6s; }
+.brand:hover .brand-mark .cth-gem { transform: scale(1.24) rotate(90deg); }
+.brand:hover .brand-mark .cth-right-blade { filter: drop-shadow(0 0 4px var(--orb-aura)); }
+.brand:hover .brand-mark .orb-spotlight { opacity: 1; }
+.brand-mark.is-pulsing .orb-shockwave { animation: orbShockwave 620ms var(--ease) forwards; }
+@keyframes orbSpin { to { transform: rotate(360deg); } }
+@keyframes orbShockwave {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
 .brand-copy { font-size: 0.72rem; font-weight: 800; line-height: 1.04; letter-spacing: 0.08em; }
 .primary-navigation { justify-self: center; display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 3rem); }
 .primary-navigation a, .header-cta, .theme-toggle {

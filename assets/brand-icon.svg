@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="Mohith Dharshan">
+  <defs>
+    <radialGradient id="ct-bg" cx="50%" cy="38%" r="64%">
+      <stop offset="0%" stop-color="#43101D"/>
+      <stop offset="48%" stop-color="#14080D"/>
+      <stop offset="100%" stop-color="#050406"/>
+    </radialGradient>
+    <radialGradient id="ct-aura" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#FF3D4D" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#EF3D46" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#EF3D46" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ct-arc" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2F45"/>
+      <stop offset="52%" stop-color="#FF6B5F"/>
+      <stop offset="100%" stop-color="#F2B84B"/>
+    </linearGradient>
+    <linearGradient id="ct-left" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#EFE6EA"/>
+      <stop offset="100%" stop-color="#B9AAB1"/>
+    </linearGradient>
+    <linearGradient id="ct-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF726B"/>
+      <stop offset="50%" stop-color="#EF3D46"/>
+      <stop offset="100%" stop-color="#9A1021"/>
+    </linearGradient>
+    <filter id="ct-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="ct-spark" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="100" height="100" rx="50" fill="url(#ct-bg)"/>
+  <circle cx="50" cy="48" r="46" fill="url(#ct-aura)"/>
+  <!-- Precision telemetry dashed ring -->
+  <circle cx="50" cy="50" r="40" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.22" stroke-dasharray="2.4 5.2"/>
+  <!-- Active glowing crimson-to-gold telemetry arc -->
+  <path d="M50 10 A40 40 0 1 1 15.5 70" fill="none" stroke="url(#ct-arc)" stroke-width="3.6" stroke-linecap="round" filter="url(#ct-glow)"/>
+  <!-- Micro cardinal telemetry ticks -->
+  <line x1="50" y1="4.5" x2="50" y2="10.5" stroke="#F2B84B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="89.5" y1="50" x2="95.5" y2="50" stroke="#FF6B5F" stroke-width="2" stroke-linecap="round"/>
+  <!-- Razor sculpted chrome-left & plasma-right M neural crest -->
+  <polygon points="21,69 28.5,29.5 38.2,29.5 50,51.5 43.8,62.2 33.8,43.5 30.2,69" fill="url(#ct-left)"/>
+  <polygon points="43.8,62.2 61.8,29.5 71.5,29.5 79,69 69.8,69 66.2,43.5 50,71.5" fill="url(#ct-right)" filter="url(#ct-glow)"/>
+  <!-- Subtle machined specular edge on left blade -->
+  <line x1="28.5" y1="29.5" x2="38.2" y2="29.5" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Suspended blazing gold singularity diamond hovering at the M-apex -->
+  <polygon points="50,18 55.8,26.2 50,34.4 44.2,26.2" fill="#F2B84B" filter="url(#ct-spark)"/>
+  <polygon points="50,21.8 53,26.2 50,30.6 47,26.2" fill="#FFF8DB"/>
+  <!-- Active orbital node spark at arc terminus -->
+  <circle cx="15.5" cy="70" r="3.4" fill="#FF6B5F" filter="url(#ct-spark)"/>
+  <circle cx="15.5" cy="70" r="1.4" fill="#FFFFFF"/>
+</svg>
