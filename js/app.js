@@ -15,6 +15,7 @@
   const themeToggleLabel = themeToggle.querySelector(".theme-toggle-label");
   const backToTop = document.querySelector(".back-to-top");
   const brandLink = document.querySelector(".brand");
+  const siteHeader = document.querySelector(".site-header");
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const systemTheme = window.matchMedia("(prefers-color-scheme: light)");
   let activeCategory = "all";
@@ -155,6 +156,7 @@
   }
 
   function updatePageProgress() {
+    if (siteHeader) siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
     document.querySelector("#page-progress-bar").style.width = `${Math.min(progress, 100)}%`;
