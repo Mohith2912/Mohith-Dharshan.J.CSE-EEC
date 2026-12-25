@@ -1,0 +1,22 @@
+name: Feature or content update
+description: Suggest a portfolio improvement, new project case study, or SEO update
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed update
+      description: Describe the feature, project, highlight, or improvement.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why does this help?
+      description: Explain the benefit for visitors, recruiters, or search visibility.
+  - type: textarea
+    id: references
+    attributes:
+      label: Source links (optional)
+      description: Link to a GitHub repository, live demo, or verified LinkedIn post.

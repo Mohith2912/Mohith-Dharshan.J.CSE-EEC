@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a broken link, layout issue, accessibility bug, or content error
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Briefly describe the issue you saw on the portfolio.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See error ...
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: Viewport / Theme
+      options:
+        - Desktop (dark mode)
+        - Desktop (light mode)
+        - Mobile (dark mode)
+        - Mobile (light mode)
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior

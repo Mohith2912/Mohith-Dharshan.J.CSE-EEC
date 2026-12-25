@@ -1,0 +1,41 @@
+name: Validate portfolio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Site integrity & SEO checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run portfolio validation suite
+        run: npm run check
+
+      - name: Validate JSON-LD structured data and manifest
+        run: |
+          node --input-type=module <<'EOF'
+          import { readFileSync } from "node:fs";
+          JSON.parse(readFileSync("site.webmanifest", "utf8"));
+          const html = readFileSync("index.html", "utf8");
+          const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+          if (!match) throw new Error("Missing JSON-LD script block");
+          const data = JSON.parse(match[1]);
+          if (!Array.isArray(data["@graph"]) || data["@graph"].length < 4) {
+            throw new Error("Unexpected JSON-LD @graph shape");
+          }
+          console.log(`JSON-LD valid (${data["@graph"].length} entities) and site.webmanifest valid.`);
+          EOF
