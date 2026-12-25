@@ -273,7 +273,19 @@ html[data-theme="light"] .theme-icon-moon { display: block; }
 .system-story { position: relative; overflow: hidden; border-block: 1px solid var(--line); background: linear-gradient(120deg, rgba(111,17,27,.25), rgba(16,12,15,.95) 45%); }
 .system-story::after { content: "SYSTEMS / NOT SCREENS"; position: absolute; right: -2rem; top: 3rem; color: rgba(255,255,255,.025); font-family: var(--mono); font-size: clamp(4rem, 11vw, 10rem); font-weight: 700; line-height: .85; white-space: nowrap; pointer-events: none; }
 .system-story-inner { position: relative; z-index: 1; display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(3rem, 8vw, 8rem); align-items: start; }
-.story-copy > p:last-child { max-width: 44ch; margin-top: 1.6rem; color: var(--muted); }
+.story-copy > p:last-of-type { max-width: 44ch; margin-top: 1.6rem; color: var(--muted); }
+.data-quote {
+  max-width: 34ch;
+  margin: 2rem 0 0;
+  padding: 0.9rem 0 0.9rem 1.25rem;
+  border-left: 2px solid var(--accent-bright);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.08rem, 1.55vw, 1.28rem);
+  font-style: italic;
+  line-height: 1.48;
+  letter-spacing: -0.01em;
+}
 .process-flow { margin: 0; padding: 0; border-top: 1px solid var(--line-strong); list-style: none; }
 .process-flow li { display: grid; grid-template-columns: 64px 1fr; gap: 1rem; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
 .process-flow > li > span { color: var(--accent-bright); font-family: var(--mono); font-size: .72rem; }
@@ -517,8 +529,9 @@ html[data-theme="light"] .highlight-card { background: rgba(255,255,255,.46); }
 html[data-theme="light"] .venture-highlight { background: linear-gradient(135deg, rgba(213,47,62,.09), rgba(255,255,255,.54)); }
 html[data-theme="light"] .about { background: linear-gradient(to bottom, rgba(33,26,30,.025), transparent 28rem); }
 html[data-theme="light"] .system-story { color: #f7f2f4; background: linear-gradient(120deg, rgba(111,17,27,.92), rgba(16,12,15,.98) 48%); }
-html[data-theme="light"] .system-story .story-copy > p:last-child,
+html[data-theme="light"] .system-story .story-copy > p:last-of-type,
 html[data-theme="light"] .system-story .process-flow p { color: #c9bec3; }
+html[data-theme="light"] .system-story .data-quote { color: #f7f2f4; border-left-color: #ff8178; }
 html[data-theme="light"] .system-story .process-flow { border-color: rgba(255,255,255,.24); }
 html[data-theme="light"] .system-story .process-flow li { border-color: rgba(255,255,255,.13); }
 html[data-theme="light"] .system-story .eyebrow,
