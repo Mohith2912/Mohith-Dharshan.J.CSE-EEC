@@ -195,6 +195,7 @@
     ctx.fill();
 
     ctx.restore();
+    if (link.type !== "image/png") link.type = "image/png";
     link.href = canvas.toDataURL("image/png");
   }
 
@@ -230,8 +231,8 @@
     brand.addEventListener("pointermove", (e) => {
       if (reduceMotion.matches) return;
       const rect = mark.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
+      const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
       const rx = (0.5 - y) * 22;
       const ry = (x - 0.5) * 22;
       mark.style.setProperty("--tilt-x", `${rx.toFixed(1)}deg`);
@@ -280,6 +281,7 @@
   reduceMotion.addEventListener("change", (e) => {
     if (e.matches && link) {
       if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+      link.type = "image/svg+xml";
       link.href = "assets/brand-icon.svg";
     } else {
       startLoop();
