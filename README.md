@@ -1,6 +1,10 @@
 # Mohith Dharshan J - Portfolio
 
-A cinematic, content-first portfolio for Mohith Dharshan J, a Computer Science and Engineering student turning data into AI & ML systems across computer vision, analytics, healthcare, education, and practical software.
+[![Validate portfolio](https://github.com/Mohith2912/Mohith-Dharshan.J.CSE-EEC/actions/workflows/validate.yml/badge.svg)](https://github.com/Mohith2912/Mohith-Dharshan.J.CSE-EEC/actions/workflows/validate.yml)
+
+> *“Without clean data, intelligence is guesswork; without full-stack engineering, models stay trapped in notebooks.”*
+
+A cinematic, content-first portfolio for **Mohith Dharshan J** — an **AI & ML enthusiast**, **full-stack developer**, and Computer Science & Engineering student in Chennai turning raw data into intelligent, scalable systems across computer vision, analytics, healthcare, education, and practical software.
 
 ## Highlights
 
@@ -13,6 +17,7 @@ A cinematic, content-first portfolio for Mohith Dharshan J, a Computer Science a
 - Adaptive light and dark themes that follow the system and remember a visitor's choice.
 - Static architecture for fast, reliable Vercel deployment.
 - Search-ready metadata, person/profile structured data, crawler rules, and an XML sitemap for the canonical portfolio URL.
+- Automated GitHub Actions validation workflow plus PR/issue templates and contribution guidelines.
 
 ## Live portfolio
 
@@ -26,6 +31,16 @@ Serve this folder with any static web server and open `index.html`.
 python -m http.server 4173
 ```
 
+## Validation & contributing
+
+Run the integrity and SEO checks locally:
+
+```powershell
+npm run check
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch, pull-request, and honest co-authoring workflow.
+
 ## Source of truth
 
-Portfolio copy was prepared from Mohith's resume, public GitHub repositories, and his LinkedIn profile and posts. Profile and activity details were refreshed on 14 December 2026. Product descriptions distinguish implemented workflows from prototypes and experimental components; private repositories are not included in the public catalog.
+Portfolio copy was prepared from Mohith's resume, public GitHub repositories, and his LinkedIn profile and posts. Profile and activity details were refreshed on 14 December 2026; positioning, SEO metadata, structured data, and the one-page résumé were updated on 25 December 2026. Product descriptions distinguish implemented workflows from prototypes and experimental components; private repositories are not included in the public catalog.

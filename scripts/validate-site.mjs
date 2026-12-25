@@ -26,6 +26,9 @@ const requiredFiles = [
   "assets/apple-touch-icon.png",
   "assets/icon-192.png",
   "assets/icon-512.png",
+  ".github/workflows/validate.yml",
+  ".github/PULL_REQUEST_TEMPLATE.md",
+  "CONTRIBUTING.md",
   "robots.txt",
   "sitemap.xml",
   "site.webmanifest",
@@ -48,10 +51,13 @@ for (const seoSignal of [
   'type="application/ld+json"',
   '"alternateName": "Mohith Dharshan"',
   '"@type": "ProfilePage"',
-  '<title>Mohith Dharshan | Turning Data into AI &amp; ML Systems</title>',
+  '<title>Mohith Dharshan | AI &amp; ML Enthusiast &amp; Full-Stack Developer</title>',
+  '"jobTitle": "AI & ML Enthusiast & Full-Stack Developer"',
+  '"SRM Easwari Engineering College"',
+  'class="data-quote"',
   'assets/mohith-dharshan-portrait.jpg',
   '"primaryImageOfPage"',
-  '"dateModified": "2026-12-23"',
+  '"dateModified": "2026-12-25"',
   'assets/favicon-96x96.png',
   'assets/apple-touch-icon.png'
 ]) {
@@ -64,7 +70,7 @@ if (!robots.includes(`Sitemap: ${siteUrl}sitemap.xml`)) {
 }
 
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
-if (!sitemap.includes(`<loc>${siteUrl}</loc>`) || !sitemap.includes("<lastmod>2026-12-23</lastmod>")) {
+if (!sitemap.includes(`<loc>${siteUrl}</loc>`) || !sitemap.includes("<lastmod>2026-12-25</lastmod>")) {
   throw new Error("sitemap.xml does not contain the canonical portfolio URL");
 }
 for (const id of ["main", "work", "academics", "highlights", "repositories", "about", "contact", "project-dialog"]) {

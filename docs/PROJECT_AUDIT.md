@@ -3,6 +3,8 @@
 ## Content review
 
 - Identity, contact details, education, academic results, experience, and core skills were checked against `Mohith_Dharshan_Resume.pdf`; current role and recent activity were checked against Mohith's LinkedIn profile on 14 December 2026.
+- On 25 December 2026, SEO titles, meta descriptions, Open Graph/Twitter cards, JSON-LD `Person`/`ProfilePage` schema (including `affiliation` for entity disambiguation), hero/about/contact copy, data-engineering quotes, and the regenerated one-page résumé PDF were aligned to **AI & ML Enthusiast · Full-Stack Developer · Data-Driven Systems**.
+- GitHub Actions CI (`.github/workflows/validate.yml`), PR/issue templates, and `CONTRIBUTING.md` were added to support clean pull-request reviews and honest collaboration.
 - The GitHub profile and 35 public project repositories were reviewed on 14 December 2026; the profile README and empty repositories are excluded from the project atlas.
 - Featured project explanations were prepared from repository READMEs, manifests, directory structures, and core service boundaries.
 - Portfolio authorship is consistently presented as Mohith Dharshan J.
