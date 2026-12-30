@@ -1,9 +1,15 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
-import { createHash } from "node:crypto";
 import vm from "node:vm";
 
 const root = resolve(import.meta.dirname, "..");
+const resumeFiles = [
+  "Mohith_Dharshan_J_Resume.pdf",
+  "Mohith_Dharshan_J_AI_ML_Resume.pdf",
+  "Mohith_Dharshan_J_Data_Analyst_Resume.pdf",
+  "Mohith_Dharshan_J_AI_Cloud_Resume.pdf"
+];
+
 const requiredFiles = [
   "index.html",
   "styles.css",
@@ -14,8 +20,7 @@ const requiredFiles = [
   "assets/mohith-dharshan-portrait.jpg",
   "assets/mohith-dharshan-j-real.jpg",
   "assets/mohith-dharshan-footer.webp",
-  "assets/Mohith_Dharshan_Resume.pdf",
-  "assets/Mohith_Dharshan_Resume_Original.pdf",
+  ...resumeFiles.map((file) => `assets/resumes/${file}`),
   "assets/highlights/odoo-finalist.jpg",
   "assets/highlights/pitchathon-team.jpg",
   "assets/highlights/unihealth-dashboard.jpg",
@@ -76,7 +81,7 @@ for (const seoSignal of [
   'class="data-quote"',
   'assets/mohith-dharshan-j-real.jpg',
   '"primaryImageOfPage"',
-  '"dateModified": "2026-12-30T21:55:00+05:30"',
+  '"dateModified": "2026-12-30T22:07:00+05:30"',
   'Best Student Builder Nominee',
   'urn:li:activity:7541220768140025856',
   '"award"',
@@ -97,7 +102,7 @@ const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
 if (!sitemap.includes(`<loc>${siteUrl}</loc>`) || !sitemap.includes("<lastmod>2026-12-30</lastmod>") || !sitemap.includes("mohith-dharshan-j-real.jpg")) {
   throw new Error("sitemap.xml does not contain the canonical portfolio URL or primary portrait image");
 }
-for (const id of ["main", "work", "academics", "highlights", "repositories", "about", "contact", "project-dialog"]) {
+for (const id of ["main", "work", "deployments", "academics", "highlights", "repositories", "about", "contact", "project-dialog"]) {
   if (!html.includes(`id="${id}"`)) throw new Error(`Missing required page landmark: ${id}`);
 }
 
@@ -124,30 +129,62 @@ if (!html.includes('class="back-to-top"') || !html.includes('aria-label="Back to
   throw new Error("Accessible back-to-top control is missing");
 }
 
-for (const resume of ["Mohith_Dharshan_Resume_Original.pdf", "Mohith_Dharshan_Resume.pdf"]) {
-  const resumeHref = `assets/${resume}`;
+for (const obsolete of ["assets/Mohith_Dharshan_Resume.pdf", "assets/Mohith_Dharshan_Resume_Original.pdf"]) {
+  if (existsSync(resolve(root, obsolete)) || html.includes(obsolete)) {
+    throw new Error(`Obsolete resume asset/link still present: ${obsolete}`);
+  }
+}
+
+for (const resume of resumeFiles) {
+  const resumeHref = `assets/resumes/${resume}`;
   if (!html.includes(`href="${resumeHref}" target="_blank"`)) {
     throw new Error(`Missing view action for ${resume}`);
   }
   if (!html.includes(`href="${resumeHref}" download=`)) {
     throw new Error(`Missing download action for ${resume}`);
   }
-}
-
-const originalResumeHash = createHash("sha256")
-  .update(readFileSync(resolve(root, "assets/Mohith_Dharshan_Resume_Original.pdf")))
-  .digest("hex");
-if (originalResumeHash !== "07b9f1d00bf50c336677dd1ed1c2400644ddf4c9ff49f55f51c9fd9283993a99") {
-  throw new Error("The sanitized original résumé PDF was modified");
+  const abs = resolve(root, resumeHref);
+  const bytes = readFileSync(abs);
+  if (statSync(abs).size < 10_000 || bytes.subarray(0, 5).toString("ascii") !== "%PDF-") {
+    throw new Error(`Invalid or truncated PDF file: ${resumeHref}`);
+  }
 }
 
 const context = { window: {} };
 vm.createContext(context);
 vm.runInContext(readFileSync(resolve(root, "js/projects.js"), "utf8"), context);
-const { featured, repositories } = context.window.PORTFOLIO_DATA;
+const { featured, deployments, repositories } = context.window.PORTFOLIO_DATA;
 
-if (featured.length !== 11) throw new Error(`Expected 11 featured projects, found ${featured.length}`);
+if (featured.length !== 13) throw new Error(`Expected 13 featured projects, found ${featured.length}`);
+if (deployments.length !== 16) throw new Error(`Expected 16 live deployments, found ${deployments.length}`);
 if (repositories.length !== 35) throw new Error(`Expected 35 project repository records, found ${repositories.length}`);
+
+if (deployments.some((item) => item.url.includes("people-pay360-l4d1") || item.url.includes("college-ext-users") || item.url.includes("chatgpt.site"))) {
+  throw new Error("Dead or gated deployment URL found in deployments list");
+}
+
+for (const requiredUrl of [
+  "https://onduty-cse.vercel.app",
+  "https://medipath-clinic-portal.vercel.app",
+  "https://medipath-patient-portal.vercel.app",
+  "https://medipath-pharmacy-portal.vercel.app",
+  "https://medipath-admin-portal.vercel.app",
+  "https://rr-auction-analyzer.vercel.app",
+  "https://ai-layer-seven.vercel.app",
+  "https://mohith2912.github.io/ARTERIMS/",
+  "https://unihealth-omega.vercel.app",
+  "https://beyond-syllabus-learn.vercel.app",
+  "https://urban-furniture-web.vercel.app",
+  "https://urban-furniture-api.vercel.app/api/health",
+  "https://people-pay360-mu.vercel.app",
+  "https://voe-signal-studio.vercel.app",
+  "https://voe-web-gilt.vercel.app",
+  "https://mohith-dharshan-j-cse-eec.vercel.app/"
+]) {
+  if (!deployments.some((item) => item.url === requiredUrl)) {
+    throw new Error(`Missing verified live deployment: ${requiredUrl}`);
+  }
+}
 
 for (const name of ["LEAKX-Mobile-app", "Medipath", "unihealth", "ARTERIMS", "AI-Layer"]) {
   if (!repositories.some((repo) => repo.name === name)) {
@@ -155,18 +192,15 @@ for (const name of ["LEAKX-Mobile-app", "Medipath", "unihealth", "ARTERIMS", "AI
   }
 }
 
-for (const id of ["medipath", "arterims", "layer", "superr-selector"]) {
+for (const id of ["medipath", "arterims", "layer", "superr-selector", "onduty-cse", "nodue-clearance"]) {
   if (!featured.some((project) => project.id === id)) {
-    throw new Error(`Missing recent featured project: ${id}`);
+    throw new Error(`Missing featured project: ${id}`);
   }
 }
 
 const superrSelector = featured.find((project) => project.id === "superr-selector");
-if (superrSelector.live !== "https://rr-auction-analyzer.vercel.app/" || !superrSelector.sourceLabel) {
+if (superrSelector.live !== "https://rr-auction-analyzer.vercel.app/" || superrSelector.sourceLabel !== "View LinkedIn project post") {
   throw new Error("SupeRR Selector must link its public demo and LinkedIn project post");
-}
-if (superrSelector.sourceLabel !== "View LinkedIn project post") {
-  throw new Error("SupeRR Selector must identify its project source as a LinkedIn post");
 }
 
 for (const activityId of ["7536790007546757121", "7514647270911447041", "7527659930317705216"]) {
@@ -178,8 +212,8 @@ for (const activityId of ["7536790007546757121", "7514647270911447041", "7527659
 for (const role of ["LeetCode Ambassador", "Web &amp; App Developer Intern"]) {
   if (!html.includes(role)) throw new Error(`Missing current LinkedIn role: ${role}`);
 }
-if (!html.includes("<dt>11</dt><dd>Featured systems</dd>")) {
-  throw new Error("Portfolio featured-system count is out of sync");
+if (!html.includes("<dt>13</dt><dd>Featured systems</dd>") || !html.includes("<dt>16</dt><dd>Live deployments</dd>")) {
+  throw new Error("Portfolio hero stats counts are out of sync");
 }
 
 if (repositories.some((repo) => repo.name === "Mohith2912")) {
@@ -188,12 +222,14 @@ if (repositories.some((repo) => repo.name === "Mohith2912")) {
 
 const expectedLiveProjects = new Map([
   ["college-ext", "https://beyond-syllabus-learn.vercel.app"],
+  ["onduty-cse", "https://onduty-cse.vercel.app"],
   ["voe", "https://voe-web-gilt.vercel.app"],
   ["urban-furniture", "https://urban-furniture-web.vercel.app"],
   ["peoplepay360", "https://people-pay360-mu.vercel.app"],
   ["arterims", "https://mohith2912.github.io/ARTERIMS/"],
   ["medipath", "https://medipath-clinic-portal.vercel.app"],
-  ["unihealth", "https://unihealth-omega.vercel.app"]
+  ["unihealth", "https://unihealth-omega.vercel.app"],
+  ["layer", "https://ai-layer-seven.vercel.app"]
 ]);
 
 for (const [id, expectedUrl] of expectedLiveProjects) {
@@ -209,6 +245,9 @@ if (!appSource.includes('systemTheme.addEventListener("change"') || !appSource.i
 if (!appSource.includes('data-live-project="${project.id}"')) {
   throw new Error("Live project links are missing their navigation marker");
 }
+if (!appSource.includes('renderDeployments()') || !appSource.includes('data-deployment="${item.url}"')) {
+  throw new Error("Live deployments renderer is missing");
+}
 if (!appSource.includes('backToTop.addEventListener("click"') || !appSource.includes("updateBackToTop()")) {
   throw new Error("Back-to-top behavior is missing");
 }
@@ -220,4 +259,4 @@ if (newTabLiveLinks.length !== 2) {
 const duplicateRepos = repositories.filter((repo, index) => repositories.findIndex((item) => item.name === repo.name) !== index);
 if (duplicateRepos.length) throw new Error(`Duplicate repository entries: ${duplicateRepos.map((repo) => repo.name).join(", ")}`);
 
-console.log(`Validated ${featured.length} case studies, ${repositories.length} repositories, and ${requiredFiles.length} required files.`);
+console.log(`Validated ${featured.length} case studies, ${deployments.length} live deployments, ${repositories.length} repositories, ${resumeFiles.length} PDF resumes, and ${requiredFiles.length} required files.`);

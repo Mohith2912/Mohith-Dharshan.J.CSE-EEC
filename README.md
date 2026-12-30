@@ -8,10 +8,11 @@ A cinematic, content-first portfolio for **Mohith Dharshan J** — an **AI & ML 
 
 ## Highlights
 
-- Eleven detailed project stories with clear system flows.
+- Thirteen detailed project stories with clear system flows (including On-Duty Portal and NoDue Clearance Portal).
+- A dedicated **Live Deployments** showcase linking all **16 verified HTTP 200 URLs** (15 on Vercel including the 4-portal Medipath suite, On-Duty Portal, Layer, VOE Signal Studio, and split Urban Furniture API + web apps, plus Artemis on GitHub Pages).
 - A dedicated academic chapter with Semester 1, Semester 2, and combined first-year performance.
-- A searchable atlas of 35 public project repositories; the GitHub profile README remains separate from the project catalog.
-- A hero résumé library with a comprehensive two-page résumé and a polished one-page edition, each with separate view and download actions.
+- A searchable atlas of 35 public project repositories; the GitHub profile README and private repositories remain separate from the project catalog.
+- A hero résumé library replaced with **4 fresh role-tailored one-page PDFs** (Full-Stack & General, AI & ML Engineering, Data Analyst, and AI & Cloud Systems) sourced from `resume-genepowerx`, each with separate view and download actions.
 - Resume-backed experience, education, skills, and contact information.
 - Responsive, keyboard-friendly, reduced-motion-aware interactions.
 - Adaptive light and dark themes that follow the system and remember a visitor's choice.
@@ -43,4 +44,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch, pull-request, and honest 
 
 ## Source of truth
 
-Portfolio copy was prepared from Mohith's resume, public GitHub repositories, and his LinkedIn profile and posts. Profile, GitHub activity (`1,008` contributions in 2026, `Pull Shark` & `YOLO` badges unlocked Dec 24, `LEAKX-Mobile-app` 3D simulator PRs #2–#6, `Medipath` & `UniHealth` live demos), LinkedIn honors (`Best Student Builder Nominee` — Sapiensawards, Dec 2026), portfolio launch post (`Dec 23, 2026`), and the regenerated one-page résumé were refreshed on **30 December 2026**. Product descriptions distinguish implemented workflows from prototypes and experimental components; private repositories are not included in the public catalog.
+Portfolio copy was prepared from Mohith's updated `resume-genepowerx` role-tailored résumés, public GitHub repositories, live Vercel & GitHub Pages deployments, and LinkedIn profile and posts. Refreshed on **30 December 2026** with all 4 new one-page résumé PDFs (replacing legacy PDFs), all 16 verified `200 OK` live deployment URLs, **On-Duty Portal (EEC CSE)**, **NoDue Clearance Portal**, **Best Student Builder Nominee** (Sapiensawards, Dec 2026), **1,008 GitHub contributions in 2026** (`Pull Shark` & `YOLO`), and Dec 23 portfolio launch post. Product descriptions distinguish implemented workflows from prototypes and experimental components; private repository source links are never exposed.
