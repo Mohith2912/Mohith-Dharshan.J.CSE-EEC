@@ -3,6 +3,7 @@
 
   const data = window.PORTFOLIO_DATA;
   const featuredRoot = document.querySelector("#featured-projects");
+  const deploymentsRoot = document.querySelector("#deployments-grid");
   const repoRoot = document.querySelector("#repo-grid");
   const filtersRoot = document.querySelector("#repo-filters");
   const repoCount = document.querySelector("#repo-count");
@@ -66,9 +67,37 @@
     featuredRoot.innerHTML = data.featured.map(featuredCard).join("");
   }
 
+  function deploymentCard(item) {
+    const cleanHost = item.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    return `
+      <a class="deployment-card reveal" href="${item.url}" target="_blank" rel="noopener noreferrer" data-deployment="${item.url}">
+        <div class="deployment-card-top">
+          <span class="deployment-status"><i aria-hidden="true"></i>${item.platform}</span>
+          <span class="mono">${item.group}</span>
+        </div>
+        <h3>${item.name}</h3>
+        <p>${item.note}</p>
+        <div class="deployment-card-meta">
+          <span class="mono">${item.stack}</span>
+          <span class="deployment-host mono">${cleanHost} <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>`;
+  }
+
+  function renderDeployments() {
+    if (!deploymentsRoot || !Array.isArray(data.deployments)) return;
+    deploymentsRoot.innerHTML = data.deployments.map(deploymentCard).join("");
+  }
+
   function openProject(projectId) {
     const project = data.featured.find((item) => item.id === projectId);
     if (!project) return;
+    const sourceAction = project.source
+      ? `<a class="button button-primary" href="${project.source}" target="_blank" rel="noopener noreferrer">${project.sourceLabel || "View source"}</a>`
+      : `<span class="button button-secondary dialog-badge" aria-label="Private source repository">${project.sourceLabel || "Private repository"}</span>`;
+    const extraActions = (project.extraLinks || [])
+      .map((link) => `<a class="button button-secondary" href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label} ↗</a>`)
+      .join("");
     dialogContent.innerHTML = `
       <p class="eyebrow">${project.index} · Case study</p>
       <h2 id="dialog-title">${project.title}</h2>
@@ -85,8 +114,9 @@
         </div>
       </div>
       <div class="dialog-actions">
-        <a class="button button-primary" href="${project.source}" target="_blank" rel="noopener noreferrer">${project.sourceLabel || "View source"}</a>
+        ${sourceAction}
         ${project.live ? `<a class="button button-secondary" href="${project.live}" target="_blank" rel="noopener noreferrer" data-live-project="${project.id}" aria-label="Open ${project.title} live project in a new tab">Open live project</a>` : ""}
+        ${extraActions}
       </div>`;
     dialog.showModal();
     document.body.classList.add("dialog-open");
@@ -182,6 +212,7 @@
   }
 
   renderFeatured();
+  renderDeployments();
   renderFilters();
   renderRepositories();
   observeReveals();
