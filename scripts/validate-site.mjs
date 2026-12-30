@@ -76,7 +76,10 @@ for (const seoSignal of [
   'class="data-quote"',
   'assets/mohith-dharshan-j-real.jpg',
   '"primaryImageOfPage"',
-  '"dateModified": "2026-12-26"',
+  '"dateModified": "2026-12-30"',
+  'Best Student Builder Nominee',
+  'urn:li:activity:7541220768140025856',
+  '"award"',
   'assets/gyro-m-96.png',
   'assets/gyro-m-180.png',
   'href="/favicon.ico"',
@@ -91,7 +94,7 @@ if (!robots.includes(`Sitemap: ${siteUrl}sitemap.xml`)) {
 }
 
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
-if (!sitemap.includes(`<loc>${siteUrl}</loc>`) || !sitemap.includes("<lastmod>2026-12-26</lastmod>") || !sitemap.includes("mohith-dharshan-j-real.jpg")) {
+if (!sitemap.includes(`<loc>${siteUrl}</loc>`) || !sitemap.includes("<lastmod>2026-12-30</lastmod>") || !sitemap.includes("mohith-dharshan-j-real.jpg")) {
   throw new Error("sitemap.xml does not contain the canonical portfolio URL or primary portrait image");
 }
 for (const id of ["main", "work", "academics", "highlights", "repositories", "about", "contact", "project-dialog"]) {
@@ -188,7 +191,9 @@ const expectedLiveProjects = new Map([
   ["voe", "https://voe-web-gilt.vercel.app"],
   ["urban-furniture", "https://urban-furniture-web.vercel.app"],
   ["peoplepay360", "https://people-pay360-mu.vercel.app"],
-  ["arterims", "https://mohith2912.github.io/ARTERIMS/"]
+  ["arterims", "https://mohith2912.github.io/ARTERIMS/"],
+  ["medipath", "https://medipath-clinic-portal.vercel.app"],
+  ["unihealth", "https://unihealth-omega.vercel.app"]
 ]);
 
 for (const [id, expectedUrl] of expectedLiveProjects) {

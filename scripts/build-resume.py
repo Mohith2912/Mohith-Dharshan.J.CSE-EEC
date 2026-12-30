@@ -292,8 +292,8 @@ y_left = draw_section("Experience", left_x, y_left, left_w)
 y_left = draw_experience(
     "Web &amp; App Developer Intern", "LEAKX · Smart LPG Safety Ecosystem", "Dec 2026 - Present",
     [
-        "Contributing across website and mobile-app development, UI/UX, APIs, and database workflows.",
-        "Supporting testing, reliability checks, and technical documentation for connected safety software.",
+        "Contributing across website and mobile-app development, UI/UX, APIs, databases, testing, and docs.",
+        "Shipped a 3D Smart Cylinder Stand &amp; R-Theta-Z kinematics simulator in LEAKX-Mobile-app (PRs #2-#6).",
     ], left_x, y_left, left_w,
 )
 y_left = draw_experience(
@@ -341,17 +341,18 @@ for row in skill_rows:
     y_right = draw_skill(*row, right_x, y_right, right_w)
 y_right = draw_section("Leadership &amp; Honors", right_x, y_right, right_w)
 y_right = draw_bullets([
-    "Odoo Hackathon 2026 Grand Finalist (82 / 857 teams; 20,000+ applicants)",
+    "Best Student Builder Nominee, Sapiensawards (Dec 2026)",
+    "Odoo Hackathon 2026 Grand Finalist (82 / 857; 20,000+ applicants)",
     "LeetCode Ambassador, Easwari Engineering College (Nov 2026 - Present)",
     "3rd Place, Pitchathon 2026 · Top 45, SSN Vision to Venture",
     "ACE Execution Team · BureauNEXUS 3.0 Student Emcee",
 ], right_x, y_right, right_w)
 y_right = draw_section("Core Strengths", right_x, y_right, right_w)
 y_right = draw_bullets([
-    "Data-to-decision modelling",
-    "Full-stack system &amp; API design",
-    "Rapid hackathon prototyping",
-    "Problem solving &amp; technical demos",
+    "Data-to-decision modelling &amp; statistical analytics",
+    "Full-stack system, API &amp; RBAC architecture",
+    "Rapid hackathon prototyping &amp; 3D/WebGL UI craft",
+    "1,008 GitHub contributions (2026) · Pull Shark &amp; YOLO",
 ], right_x, y_right, right_w)
 y_right = draw_section("Additional Work", right_x, y_right, right_w)
 y_right = draw_paragraph("FairDispatch, Medipath, Artemis, Layer, VOE Web, drowsiness detection, and Java/C++ problem-solving repositories.", styles["BodyTight"], right_x, y_right, right_w)
