@@ -75,7 +75,7 @@ window.PORTFOLIO_DATA = {
       flow: ["An administrator creates a private hospital workspace", "Doctors, wards, beds, and patient tokens become structured records", "Validated queue transitions coordinate consultation flow", "Dashboards, analytics, CSV exports, and audit history expose operational state"],
       tags: ["Node.js", "MySQL", "Security", "Analytics", "Testing"],
       source: "https://github.com/Mohith2912/Unihealth-Hospital-Management",
-      live: null,
+      live: "https://unihealth-omega.vercel.app",
       tone: "cyan"
     },
     {
@@ -101,7 +101,7 @@ window.PORTFOLIO_DATA = {
       flow: ["Hospital teams publish service and consultation information with a confirmation time", "Patients discover participating hospitals and submit a consultation request", "Hospital teams confirm, update, or propose an alternative", "Both sides follow the request status; future sensitive workflows remain institution-verified and human-supervised"],
       tags: ["TypeScript", "Healthcare", "Multi-hospital", "Human-supervised"],
       source: "https://github.com/Mohith2912/Medipath",
-      live: null,
+      live: "https://medipath-clinic-portal.vercel.app",
       tone: "cyan"
     },
     {
@@ -146,12 +146,12 @@ window.PORTFOLIO_DATA = {
     }
   ],
   repositories: [
-    { name: "LEAKX-Mobile-app", category: "safety", language: "TypeScript", description: "A smart LPG safety experience exploring device pairing, telemetry, remote valve control, leak history, usage analytics, alerts, and emergency workflows; hardware behavior remains a prototype integration." },
+    { name: "LEAKX-Mobile-app", category: "safety", language: "TypeScript", description: "A smart LPG safety app exploring device pairing, telemetry, remote valve control, alerts, and an embedded 3D Smart Cylinder Stand & R-Theta-Z kinematics simulator (Dec 2026 PRs #2–#6, OLED clarity & camera framing polish); hardware remains a prototype integration." },
     { name: "Medipath", category: "healthcare", language: "TypeScript", description: "A multi-hospital healthcare coordination prototype connecting patient discovery and consultation requests with institution-verified, human-supervised workflows." },
     { name: "unihealth", category: "healthcare", language: "JavaScript", description: "A Node.js and MySQL hospital operations workspace for secure accounts, doctors, wards, beds, patient queues, analytics, and server-generated audit history." },
     { name: "ARTERIMS", category: "finance", language: "Python", description: "A fixture-backed accounts-receivable reconciliation demo with evidence review, deterministic policy checks, named approvals, and a tamper-evident audit ledger." },
     { name: "AI-Layer", category: "ai", language: "TypeScript", description: "An opt-in professional discovery prototype that turns natural-language intent into reviewable filters over approved profiles with visible provenance." },
-    { name: "Mohith-Dharshan.J.CSE-EEC", category: "portfolio", language: "HTML", description: "This portfolio: a fast, accessible project narrative and searchable map of Mohith’s public engineering work." },
+    { name: "Mohith-Dharshan.J.CSE-EEC", category: "portfolio", language: "JavaScript", description: "This portfolio: a fast, accessible project atlas featuring a real-time WebGL 3D Fusion Gyro M header orb, animated Canvas favicon, frosted sticky navigation, SEO/JSON-LD schema, and GitHub Actions validation." },
     { name: "College-Ext", category: "learning", language: "TypeScript", description: "Beyond Syllabus combines verified engineering course modules, notes, practice, case studies, podcasts, authentication, and AI-assisted study." },
     { name: "UrbanFurniture", category: "product", language: "Python", description: "A furniture business OS connecting stock, trade documents, GST, double-entry accounting, approvals, and reports." },
     { name: "PeoplePay360", category: "product", language: "JavaScript", description: "A role-aware HR and payroll system that converts workforce records into validated, auditable payslips." },
