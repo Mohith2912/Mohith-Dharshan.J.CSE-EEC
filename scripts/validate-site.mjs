@@ -76,7 +76,7 @@ for (const seoSignal of [
   'class="data-quote"',
   'assets/mohith-dharshan-j-real.jpg',
   '"primaryImageOfPage"',
-  '"dateModified": "2026-12-30"',
+  '"dateModified": "2026-12-30T21:55:00+05:30"',
   'Best Student Builder Nominee',
   'urn:li:activity:7541220768140025856',
   '"award"',
