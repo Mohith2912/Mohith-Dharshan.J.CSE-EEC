@@ -81,8 +81,11 @@ for (const seoSignal of [
   'class="data-quote"',
   'assets/mohith-dharshan-j-real.jpg',
   '"primaryImageOfPage"',
-  '"dateModified": "2026-12-30T22:07:00+05:30"',
+  '"dateModified": "2027-01-01T01:28:00+05:30"',
   'Best Student Builder Nominee',
+  '1,036',
+  '38-day streak',
+  'heatmap-live.svg',
   'urn:li:activity:7541220768140025856',
   '"award"',
   'assets/gyro-m-96.png',
@@ -99,7 +102,7 @@ if (!robots.includes(`Sitemap: ${siteUrl}sitemap.xml`)) {
 }
 
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
-if (!sitemap.includes(`<loc>${siteUrl}</loc>`) || !sitemap.includes("<lastmod>2026-12-30</lastmod>") || !sitemap.includes("mohith-dharshan-j-real.jpg")) {
+if (!sitemap.includes(`<loc>${siteUrl}</loc>`) || !sitemap.includes("<lastmod>2027-01-01</lastmod>") || !sitemap.includes("mohith-dharshan-j-real.jpg")) {
   throw new Error("sitemap.xml does not contain the canonical portfolio URL or primary portrait image");
 }
 for (const id of ["main", "work", "deployments", "academics", "highlights", "repositories", "about", "contact", "project-dialog"]) {
